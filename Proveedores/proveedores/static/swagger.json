@@ -1,0 +1,497 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "SophyFarm - Microservicio de Proveedores",
+    "version": "1.0.0",
+    "description": "API REST para gestionar proveedores, tipos de proveedor y proveedor_item."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Servidor local proveedores"
+    }
+  ],
+  "paths": {
+    "/proveedores": {
+      "get": {
+        "summary": "Listar proveedores",
+        "operationId": "listarProveedores",
+        "responses": {
+          "200": {
+            "description": "Lista de proveedores",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Proveedor" }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No se encontraron proveedores"
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear proveedor",
+        "operationId": "crearProveedor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ProveedorCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resultado de creación de proveedor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/proveedores/{id}": {
+      "get": {
+        "summary": "Obtener proveedor por ID",
+        "operationId": "obtenerProveedorPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proveedor encontrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Proveedor" }
+              }
+            }
+          },
+          "404": { "description": "Proveedor no encontrado" }
+        }
+      },
+      "put": {
+        "summary": "Actualizar proveedor",
+        "operationId": "actualizarProveedor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ProveedorCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Proveedor actualizado correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "message": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "404": { "description": "Proveedor no encontrado" },
+          "500": { "description": "Error interno al actualizar proveedor" }
+        }
+      },
+      "post": {
+        "summary": "Eliminar proveedor (implementado como POST)",
+        "operationId": "eliminarProveedor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proveedor eliminado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "message": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "404": { "description": "Proveedor no encontrado" },
+          "500": { "description": "Error al eliminar proveedor" }
+        }
+      }
+    },
+
+    "/tipo_proveedor": {
+      "get": {
+        "summary": "Listar tipos de proveedor",
+        "operationId": "listarTipoProveedores",
+        "responses": {
+          "200": {
+            "description": "Lista de tipos de proveedor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/TipoProveedor" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear tipo de proveedor",
+        "operationId": "crearTipoProveedor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TipoProveedorCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resultado de creación de tipo de proveedor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "message": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tipo_proveedor/{id}": {
+      "get": {
+        "summary": "Obtener tipo_proveedor por ID",
+        "operationId": "obtenerTipoProveedorPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tipo de proveedor encontrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TipoProveedor" }
+              }
+            }
+          },
+          "404": { "description": "Tipo proveedor no encontrado" }
+        }
+      },
+      "put": {
+        "summary": "Actualizar tipo_proveedor",
+        "operationId": "actualizarTipoProveedor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/TipoProveedorCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tipo de proveedor actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "message": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "404": { "description": "Tipo de proveedor no encontrado" },
+          "500": { "description": "Error al actualizar tipo_proveedor" }
+        }
+      },
+      "post": {
+        "summary": "Eliminar tipo_proveedor (implementado como POST)",
+        "operationId": "eliminarTipoProveedor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tipo de proveedor eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "message": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "404": { "description": "Tipo de proveedor no encontrado" },
+          "500": { "description": "Error al eliminar tipo_proveedor" }
+        }
+      }
+    },
+
+    "/proveedor_item": {
+      "get": {
+        "summary": "Listar items de proveedor",
+        "operationId": "listarProveedorItems",
+        "responses": {
+          "200": {
+            "description": "Lista de proveedor_item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ProveedorItem" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear item de proveedor",
+        "operationId": "crearProveedorItem",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ProveedorItemCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resultado de creación de proveedor_item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "message": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Proveedor no encontrado para ese item"
+          }
+        }
+      }
+    },
+    "/proveedor_item/{id}": {
+      "get": {
+        "summary": "Obtener proveedor_item por ID",
+        "operationId": "obtenerProveedorItemPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Item de proveedor encontrado",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProveedorItem" }
+              }
+            }
+          },
+          "404": { "description": "Proveedor item no encontrado" }
+        }
+      },
+      "put": {
+        "summary": "Actualizar proveedor_item",
+        "operationId": "actualizarProveedorItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ProveedorItemCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Proveedor item actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "message": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "404": { "description": "Proveedor o item no encontrado" },
+          "500": { "description": "Error al actualizar proveedor_item" }
+        }
+      },
+      "post": {
+        "summary": "Eliminar proveedor_item (implementado como POST)",
+        "operationId": "eliminarProveedorItem",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Proveedor item eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "message": { "type": "string" } }
+                }
+              }
+            }
+          },
+          "404": { "description": "Proveedor item no encontrado" },
+          "500": { "description": "Error al eliminar proveedor_item" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Proveedor": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "id_tpo_proveedor": { "type": "integer" },
+          "dcmnto_prvdor": { "type": "string" },
+          "razon_social": { "type": "string" },
+          "rprsntante_prvdor": { "type": "string" },
+          "drccion_prvdor": { "type": "string" },
+          "correo_prvdor": { "type": "string" },
+          "telefono_prvdor": { "type": "string" },
+          "contacto_prvdor": { "type": "string" },
+          "saldo_actual": { "type": "number" },
+          "compras_mes": { "type": "number" },
+          "estdo_prvdor": { "type": "string" }
+        }
+      },
+      "ProveedorCreate": {
+        "type": "object",
+        "required": ["id_tpo_proveedor", "dcmnto_prvdor", "razon_social"],
+        "properties": {
+          "id_tpo_proveedor": { "type": "integer" },
+          "dcmnto_prvdor": { "type": "string" },
+          "razon_social": { "type": "string" },
+          "rprsntante_prvdor": { "type": "string" },
+          "drccion_prvdor": { "type": "string" },
+          "correo_prvdor": { "type": "string" },
+          "telefono_prvdor": { "type": "string" },
+          "contacto_prvdor": { "type": "string" },
+          "saldo_actual": { "type": "number" },
+          "compras_mes": { "type": "number" },
+          "estdo_prvdor": { "type": "string" }
+        }
+      },
+      "TipoProveedor": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "descripcion_tpo": { "type": "string" },
+          "estado_ctgria": { "type": "string" }
+        }
+      },
+      "TipoProveedorCreate": {
+        "type": "object",
+        "required": ["descripcion_tpo", "estado_ctgria"],
+        "properties": {
+          "descripcion_tpo": { "type": "string" },
+          "estado_ctgria": { "type": "string" }
+        }
+      },
+      "ProveedorItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "id_prvdor": { "type": "integer" },
+          "referencia_elemnto": { "type": "string" },
+          "nmbre_elemnto": { "type": "string" },
+          "dscrpcion_elemnto": { "type": "string" },
+          "und_elemnto": { "type": "integer" },
+          "precio_venta": { "type": "number" }
+        }
+      },
+      "ProveedorItemCreate": {
+        "type": "object",
+        "required": ["id_prvdor", "referencia_elemnto", "nmbre_elemnto", "dscrpcion_elemnto", "und_elemnto", "precio_venta"],
+        "properties": {
+          "id_prvdor": { "type": "integer" },
+          "referencia_elemnto": { "type": "string" },
+          "nmbre_elemnto": { "type": "string" },
+          "dscrpcion_elemnto": { "type": "string" },
+          "und_elemnto": { "type": "integer" },
+          "precio_venta": { "type": "number" }
+        }
+      }
+    }
+  }
+}

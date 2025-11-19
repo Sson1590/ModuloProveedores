@@ -1,0 +1,67 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "SophyFarm - Microservicio de reportes",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "http://localhost:5002" }
+  ],
+  "paths": {
+    "/reportes/ordenes_por_proveedor": {
+      "get": {
+        "summary": "Reporte: órdenes por proveedor (JSON)",
+        "responses": {
+          "200": { "description": "Datos del reporte" },
+          "404": { "description": "No hay datos" }
+        }
+      }
+    },
+    "/reportes/ordenes_por_proveedor/pdf": {
+      "get": {
+        "summary": "Reporte: órdenes por proveedor (PDF)",
+        "responses": {
+          "200": {
+            "description": "Archivo PDF",
+            "content": {
+              "application/pdf": { }
+            }
+          }
+        }
+      }
+    },
+    "/reportes/compras_por_mes": {
+      "get": {
+        "summary": "Reporte: compras por mes (JSON)",
+        "responses": {
+          "200": { "description": "Datos del reporte" },
+          "404": { "description": "No hay datos" }
+        }
+      }
+    },
+    "/reportes/compras_por_mes/pdf": {
+      "get": {
+        "summary": "Reporte: compras por mes (PDF)",
+        "responses": {
+          "200": { "description": "PDF generado" }
+        }
+      }
+    },
+    "/reportes/ordenes_por_estado": {
+      "get": {
+        "summary": "Reporte: órdenes por estado (JSON)",
+        "responses": {
+          "200": { "description": "Datos del reporte" }
+        }
+      }
+    },
+    "/reportes/ordenes_por_estado/pdf": {
+      "get": {
+        "summary": "Reporte: órdenes por estado (PDF)",
+        "responses": {
+          "200": { "description": "PDF generado" }
+        }
+      }
+    }
+  }
+}

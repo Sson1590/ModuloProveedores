@@ -1,0 +1,598 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SophyFarm - API Órdenes",
+    "version": "1.0.0",
+    "description": "API REST del microservicio de órdenes de compra y detalles de orden."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5001",
+      "description": "Servidor local Órdenes"
+    }
+  ],
+  "paths": {
+    "/orden_compra": {
+      "get": {
+        "summary": "Listar todas las órdenes de compra",
+        "tags": ["OrdenCompra"],
+        "responses": {
+          "200": {
+            "description": "Listado de órdenes de compra",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrdenCompra"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No se encontraron órdenes de compra",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear una nueva orden de compra",
+        "tags": ["OrdenCompra"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdenCompraCreate"
+              },
+              "example": {
+                "id_proveedor": 5,
+                "fcha_cmpra": "2025-12-15 10:30:00",
+                "vlor_brto": 23400,
+                "vlor_dscto": 12003,
+                "vlor_impsto": 145000,
+                "vlor_nto": 18900,
+                "estdo_cmpra": "F",
+                "obsvciones": "Pedido rápido"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Orden de compra creada correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Proveedor no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error en la creación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orden_compra/{id_orden_compra}": {
+      "get": {
+        "summary": "Obtener una orden de compra por ID",
+        "tags": ["OrdenCompra"],
+        "parameters": [
+          {
+            "name": "id_orden_compra",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Orden de compra encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdenCompra"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Orden de compra no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Actualizar una orden de compra",
+        "tags": ["OrdenCompra"],
+        "parameters": [
+          {
+            "name": "id_orden_compra",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdenCompraUpdate"
+              },
+              "example": {
+                "id_prvdor": 5,
+                "fcha_cmpra": "2025-12-15 10:30:00",
+                "vlor_brto": 25000,
+                "vlor_dscto": 5000,
+                "vlor_impsto": 15000,
+                "vlor_nto": 35000,
+                "estdo_cmpra": "A",
+                "obsvciones": "Actualizada por ajuste"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Orden de compra actualizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Orden de compra o proveedor no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error al actualizar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Eliminar una orden de compra",
+        "description": "Elimina lógicamente o físicamente una orden de compra (según implementación).",
+        "tags": ["OrdenCompra"],
+        "parameters": [
+          {
+            "name": "id_orden_compra",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Orden de compra eliminada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Orden de compra no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error al eliminar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/orden_compra_det": {
+      "get": {
+        "summary": "Listar todos los detalles de órdenes de compra",
+        "tags": ["OrdenCompraDet"],
+        "responses": {
+          "200": {
+            "description": "Listado de detalles de órdenes de compra",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrdenCompraDet"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No se encontraron detalles de órdenes de compra",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear un detalle de orden de compra",
+        "tags": ["OrdenCompraDet"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdenCompraDetCreate"
+              },
+              "example": {
+                "id_compra": 1,
+                "cntdad_elemnto": 10,
+                "costo_untario": 5000
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Detalle de orden creado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Orden de compra no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error al crear el detalle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/orden_compra_det/{id}": {
+      "get": {
+        "summary": "Obtener un detalle de orden por ID",
+        "tags": ["OrdenCompraDet"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalle encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdenCompraDet"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Detalle no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error al obtener el detalle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Actualizar un detalle de orden de compra",
+        "tags": ["OrdenCompraDet"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdenCompraDetUpdate"
+              },
+              "example": {
+                "id_compra": 1,
+                "cntdad_elemnto": 20,
+                "costo_untario": 6000
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Detalle actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Detalle u orden de compra no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error al actualizar el detalle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Eliminar un detalle de orden de compra",
+        "tags": ["OrdenCompraDet"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalle eliminado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Detalle no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error al eliminar el detalle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mensaje"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OrdenCompra": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int32" },
+          "id_prvdor": { "type": "integer", "format": "int32" },
+          "fcha_cmpra": { "type": "string", "format": "date-time" },
+          "vlor_brto": { "type": "integer" },
+          "vlor_dscto": { "type": "integer" },
+          "vlor_impsto": { "type": "integer" },
+          "vlor_nto": { "type": "integer" },
+          "estdo_cmpra": { "type": "string" },
+          "obsvciones": { "type": "string" }
+        }
+      },
+      "OrdenCompraCreate": {
+        "type": "object",
+        "required": ["id_proveedor", "fcha_cmpra", "vlor_brto", "vlor_nto", "estdo_cmpra"],
+        "properties": {
+          "id_proveedor": { "type": "integer", "format": "int32" },
+          "fcha_cmpra": { "type": "string", "format": "date-time" },
+          "vlor_brto": { "type": "integer" },
+          "vlor_dscto": { "type": "integer" },
+          "vlor_impsto": { "type": "integer" },
+          "vlor_nto": { "type": "integer" },
+          "estdo_cmpra": { "type": "string" },
+          "obsvciones": { "type": "string" }
+        }
+      },
+      "OrdenCompraUpdate": {
+        "type": "object",
+        "required": ["id_prvdor", "fcha_cmpra", "vlor_brto", "vlor_nto", "estdo_cmpra"],
+        "properties": {
+          "id_prvdor": { "type": "integer", "format": "int32" },
+          "fcha_cmpra": { "type": "string", "format": "date-time" },
+          "vlor_brto": { "type": "integer" },
+          "vlor_dscto": { "type": "integer" },
+          "vlor_impsto": { "type": "integer" },
+          "vlor_nto": { "type": "integer" },
+          "estdo_cmpra": { "type": "string" },
+          "obsvciones": { "type": "string" }
+        }
+      },
+      "OrdenCompraDet": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int32" },
+          "id_compra": { "type": "integer", "format": "int32" },
+          "cntdad_elemnto": { "type": "integer" },
+          "costo_untario": { "type": "number", "format": "double" }
+        }
+      },
+      "OrdenCompraDetCreate": {
+        "type": "object",
+        "required": ["id_compra", "cntdad_elemnto", "costo_untario"],
+        "properties": {
+          "id_compra": { "type": "integer", "format": "int32" },
+          "cntdad_elemnto": { "type": "integer" },
+          "costo_untario": { "type": "number", "format": "double" }
+        }
+      },
+      "OrdenCompraDetUpdate": {
+        "type": "object",
+        "required": ["id_compra", "cntdad_elemnto", "costo_untario"],
+        "properties": {
+          "id_compra": { "type": "integer", "format": "int32" },
+          "cntdad_elemnto": { "type": "integer" },
+          "costo_untario": { "type": "number", "format": "double" }
+        }
+      },
+      "Mensaje": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
